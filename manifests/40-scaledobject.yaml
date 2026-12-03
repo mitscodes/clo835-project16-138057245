@@ -1,0 +1,51 @@
+# The Redis password for the KEDA scaler comes from the same Secret the Pods use.
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: redis-auth-138057245
+  namespace: orch-138057245
+  labels: {student-id: "138057245"}
+spec:
+  secretTargetRef:
+  - parameter: password
+    name: redis-auth-138057245
+    key: password
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: worker-138057245
+  namespace: orch-138057245
+  labels: {student-id: "138057245"}
+spec:
+  scaleTargetRef:
+    name: worker-138057245
+  minReplicaCount: 0        # scale to zero when the queue is empty
+  maxReplicaCount: 10       # chosen cap; the ResourceQuota may stop it earlier (README, "Replica ceiling")
+  pollingInterval: 5        # seconds between queue-length checks
+  cooldownPeriod: 30        # seconds with no work before 1 -> 0
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 30
+  triggers:
+  # 1) jobs waiting for a worker: one replica per waiting job, up to the cap
+  - type: redis
+    metadata:
+      address: redis-138057245.orch-138057245.svc.cluster.local:6379
+      listName: bull:orch-138057245:wait
+      listLength: "1"
+      activationListLength: "0"
+    authenticationRef:
+      name: redis-auth-138057245
+  # 2) jobs being processed (BullMQ's "active" list): never scale below the number of in-flight
+  #    jobs, and keep a replica alive while a crashed worker's job still sits in "active"
+  - type: redis
+    metadata:
+      address: redis-138057245.orch-138057245.svc.cluster.local:6379
+      listName: bull:orch-138057245:active
+      listLength: "1"
+      activationListLength: "0"
+    authenticationRef:
+      name: redis-auth-138057245

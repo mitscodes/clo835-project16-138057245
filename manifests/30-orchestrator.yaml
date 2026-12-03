@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orchestrator-138057245
+  namespace: orch-138057245
+  labels: {app: orchestrator, student-id: "138057245"}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: orchestrator, student-id: "138057245"}
+  template:
+    metadata:
+      labels: {app: orchestrator, student-id: "138057245"}
+    spec:
+      serviceAccountName: orchestrator-138057245   # token is mounted: this is how it talks to the API
+      containers:
+      - name: orchestrator
+        image: ghcr.io/mitscodes/orch138057245-orchestrator:1.0.0
+        imagePullPolicy: IfNotPresent
+        envFrom:
+        - configMapRef: {name: orch-config-138057245}
+        env:
+        - name: PORT
+          value: "8080"
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef: {name: redis-auth-138057245, key: password}
+        ports:
+        - containerPort: 8080
+        readinessProbe:
+          httpGet: {path: /readyz, port: 8080}
+          periodSeconds: 5
+        livenessProbe:
+          httpGet: {path: /healthz, port: 8080}
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        resources:
+          requests: {cpu: 50m, memory: 64Mi}
+          limits: {cpu: 200m, memory: 192Mi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities: {drop: ["ALL"]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orchestrator-138057245
+  namespace: orch-138057245
+  labels: {app: orchestrator, student-id: "138057245"}
+spec:
+  type: ClusterIP
+  selector: {app: orchestrator, student-id: "138057245"}
+  ports:
+  - {name: http, port: 80, targetPort: 8080}

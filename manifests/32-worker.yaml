@@ -1,0 +1,39 @@
+# BullMQ worker Deployment. replicas is 0 at creation: KEDA owns the count from then on.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-138057245
+  namespace: orch-138057245
+  labels: {app: worker, student-id: "138057245"}
+spec:
+  replicas: 0
+  selector:
+    matchLabels: {app: worker, student-id: "138057245"}
+  template:
+    metadata:
+      labels: {app: worker, student-id: "138057245"}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: worker
+        image: ghcr.io/mitscodes/orch138057245-worker:1.0.0
+        imagePullPolicy: IfNotPresent
+        envFrom:
+        - configMapRef: {name: orch-config-138057245}
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef: {fieldPath: metadata.name}
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef: {name: redis-auth-138057245, key: password}
+        resources:
+          requests: {cpu: 100m, memory: 64Mi}
+          limits: {cpu: 200m, memory: 128Mi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities: {drop: ["ALL"]}
