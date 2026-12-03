@@ -1,0 +1,1 @@
+{"name":"orch-orchestrator","version":"1.0.0","private":true,"main":"server.js","scripts":{"start":"node server.js"},"dependencies":{"bullmq":"^6.7.11","express":"^5.3.0","ioredis":"^6.1.1"}}
