@@ -1,0 +1,15 @@
+# Bounds the worker fan-out. See README "Replica ceiling" for the arithmetic.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: quota-138057245
+  namespace: orch-138057245
+  labels:
+    student-id: "138057245"
+spec:
+  hard:
+    pods: "20"
+    requests.cpu: "1"
+    requests.memory: 1Gi
+    limits.cpu: "4"
+    limits.memory: 2Gi

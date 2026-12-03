@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orch-config-138057245
+  namespace: orch-138057245
+  labels:
+    student-id: "138057245"
+data:
+  STUDENT_ID: "138057245"
+  QUEUE_NAME: orch-138057245
+  REDIS_HOST: redis-138057245
+  REDIS_PORT: "6379"
+  ORCH_URL: http://orchestrator-138057245:80
+  EPHEMERAL_IMAGE: busybox:1.37.0
