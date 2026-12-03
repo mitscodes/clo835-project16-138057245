@@ -1,0 +1,37 @@
+# Least privilege for the orchestrator: create/get/list/watch Jobs and get/list Pods
+# in orch-138057245 only. Nothing cluster-wide (no ClusterRole, no ClusterRoleBinding).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: orchestrator-138057245
+  namespace: orch-138057245
+  labels: {student-id: "138057245"}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: orchestrator-138057245
+  namespace: orch-138057245
+  labels: {student-id: "138057245"}
+rules:
+- apiGroups: ["batch"]
+  resources: ["jobs"]
+  verbs: ["create", "get", "list", "watch"]
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: orchestrator-138057245
+  namespace: orch-138057245
+  labels: {student-id: "138057245"}
+subjects:
+- kind: ServiceAccount
+  name: orchestrator-138057245
+  namespace: orch-138057245
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: orchestrator-138057245

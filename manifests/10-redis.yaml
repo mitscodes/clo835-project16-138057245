@@ -1,0 +1,60 @@
+# Redis: one Pod (Deployment with replicas: 1) + ClusterIP Service redis-138057245.
+# The password comes from the Secret redis-auth-138057245, which bootstrap.sh generates at run time
+# (nothing secret is committed to git).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis-138057245
+  namespace: orch-138057245
+  labels: {app: redis, student-id: "138057245"}
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: redis, student-id: "138057245"}
+  template:
+    metadata:
+      labels: {app: redis, student-id: "138057245"}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: redis
+        image: redis:7.4-alpine
+        # noeviction is required by BullMQ; appendonly keeps the queue across a container restart
+        command: ["sh", "-c", "exec redis-server --requirepass \"$REDIS_PASSWORD\" --appendonly yes --appendfsync everysec --maxmemory-policy noeviction"]
+        env:
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef: {name: redis-auth-138057245, key: password}
+        ports:
+        - containerPort: 6379
+        readinessProbe:
+          exec:
+            command: ["sh", "-c", "redis-cli -a \"$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+          periodSeconds: 5
+        livenessProbe:
+          exec:
+            command: ["sh", "-c", "redis-cli -a \"$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        resources:
+          requests: {cpu: 50m, memory: 64Mi}
+          limits: {cpu: 200m, memory: 128Mi}
+        volumeMounts:
+        - {name: data, mountPath: /data}
+      volumes:
+      - name: data
+        emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-138057245
+  namespace: orch-138057245
+  labels: {app: redis, student-id: "138057245"}
+spec:
+  type: ClusterIP
+  selector: {app: redis, student-id: "138057245"}
+  ports:
+  - {name: redis, port: 6379, targetPort: 6379}
