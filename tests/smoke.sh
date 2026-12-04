@@ -28,6 +28,7 @@ curl -s -X POST $MAIN/work -H 'content-type: application/json' -d '{"type":"ephe
 echo "--- latency probe while the queue drains (10 samples)"
 for i in $(seq 1 10); do curl -s -o /dev/null -w '%{time_total}\n' $MAIN/ping; sleep 1; done | sort -n | tail -3
 curl -s http://127.0.0.1:18081/queueStats; echo
+echo "--- readyz"; curl -s http://127.0.0.1:18081/readyz; echo
 echo "--- RBAC self test"
 curl -s http://127.0.0.1:18081/selfTest/orch-$ID; echo
 curl -s http://127.0.0.1:18081/selfTest/default; echo

@@ -89,7 +89,7 @@ app.use(express.json({ limit: '10kb' }));
 
 app.get('/healthz', (req, res) => res.json({ ok: true }));
 app.get('/readyz', async (req, res) => {
-  try { await (await queue.client).ping(); res.json({ ok: true }); }
+  try { await queue.getJobCounts("wait"); res.json({ ok: true }); }
   catch (e) { res.status(503).json({ ok: false, error: String(e) }); }
 });
 
