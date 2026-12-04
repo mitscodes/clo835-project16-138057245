@@ -1,0 +1,715 @@
+----- 17:17:49  queue: {"studentId":"138057245","queue":"orch-138057245","wait":24,"active":0,"delayed":0,"completed":48,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    False    False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   <unknown>/1 (avg), <unknown>/1 (avg)   1         10        0          22h
+NAME                                      READY   STATUS              RESTARTS      AGE   IP           NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     ContainerCreating   0             1s    <none>       orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running             1 (12m ago)   22h   10.244.0.6   orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running             1 (12m ago)   22h   10.244.0.7   orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running             1 (12m ago)   22h   10.244.0.3   orch-138057245-control-plane   <none>           <none>
+----- 17:17:53  queue: {"studentId":"138057245","queue":"orch-138057245","wait":24,"active":0,"delayed":0,"completed":48,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                 MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   24/1 (avg), 0/1 (avg)   1         10        1          22h
+NAME                                      READY   STATUS              RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running             0             4s    10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running             1 (12m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running             1 (12m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running             1 (12m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d24nm         0/1     ContainerCreating   0             0s    <none>        orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         0/1     ContainerCreating   0             0s    <none>        orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         0/1     ContainerCreating   0             0s    <none>        orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running             0             3s    10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         0/1     ContainerCreating   0             0s    <none>        orch-138057245-control-plane   <none>           <none>
+----- 17:17:54  KILLING worker-138057245-8467d79cf6-d24nm (force, simulates a crash)
+Warning: Immediate deletion does not wait for confirmation that the running resource has been terminated. The resource may continue to run on the cluster indefinitely.
+pod "worker-138057245-8467d79cf6-d24nm" force deleted from orch-138057245 namespace
+----- 17:17:57  queue: {"studentId":"138057245","queue":"orch-138057245","wait":19,"active":5,"delayed":0,"completed":48,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                 MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   24/1 (avg), 0/1 (avg)   1         10        1          22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             8s    10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (12m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (12m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (12m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             4s    10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             4s    10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             7s    10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             4s    10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             3s    10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:01  queue: {"studentId":"138057245","queue":"orch-138057245","wait":18,"active":6,"delayed":0,"completed":48,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                 MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   24/1 (avg), 0/1 (avg)   1         10        1          22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             12s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (12m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (12m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (12m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             8s    10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             8s    10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             11s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             8s    10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             7s    10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:04  queue: {"studentId":"138057245","queue":"orch-138057245","wait":18,"active":6,"delayed":0,"completed":48,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                 MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   24/1 (avg), 0/1 (avg)   1         10        1          22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             16s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (12m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (12m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (12m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             12s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             12s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             15s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             12s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             11s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:08  queue: {"studentId":"138057245","queue":"orch-138057245","wait":18,"active":6,"delayed":0,"completed":48,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   3600m/1 (avg), 1200m/1 (avg)   1         10        5          22h
+NAME                                      READY   STATUS              RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running             0             19s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running             1 (12m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running             1 (12m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running             1 (12m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         0/1     ContainerCreating   0             0s    <none>        orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         0/1     ContainerCreating   0             0s    <none>        orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running             0             15s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running             0             15s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running             0             18s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         0/1     ContainerCreating   0             0s    <none>        orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running             0             15s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running             0             14s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:11  queue: {"studentId":"138057245","queue":"orch-138057245","wait":15,"active":9,"delayed":0,"completed":48,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   3600m/1 (avg), 1200m/1 (avg)   1         10        5          22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             23s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (12m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (12m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (12m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running   0             4s    10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running   0             4s    10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             19s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             19s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             22s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running   0             4s    10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             19s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             18s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:15  queue: {"studentId":"138057245","queue":"orch-138057245","wait":16,"active":8,"delayed":0,"completed":48,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   3600m/1 (avg), 1200m/1 (avg)   1         10        5          22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             26s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running   0             7s    10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running   0             7s    10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             22s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             22s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             25s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running   0             7s    10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             22s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             21s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:19  queue: {"studentId":"138057245","queue":"orch-138057245","wait":16,"active":8,"delayed":0,"completed":48,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   3600m/1 (avg), 1200m/1 (avg)   1         10        5          22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             30s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running   0             11s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running   0             11s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             26s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             26s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             29s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running   0             11s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             26s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             25s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:22  queue: {"studentId":"138057245","queue":"orch-138057245","wait":16,"active":8,"delayed":0,"completed":48,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   3600m/1 (avg), 1200m/1 (avg)   1         10        5          22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             34s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running   0             15s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running   0             15s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             30s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             30s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             33s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running   0             15s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             30s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             29s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:26  queue: {"studentId":"138057245","queue":"orch-138057245","wait":12,"active":8,"delayed":0,"completed":52,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   2/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             37s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running   0             18s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running   0             18s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             33s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             33s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             36s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running   0             18s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             33s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             32s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:29  queue: {"studentId":"138057245","queue":"orch-138057245","wait":11,"active":8,"delayed":0,"completed":53,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   2/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             41s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running   0             22s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running   0             22s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             37s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             37s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             40s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running   0             22s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             37s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             36s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:33  queue: {"studentId":"138057245","queue":"orch-138057245","wait":11,"active":8,"delayed":0,"completed":53,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   2/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             45s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running   0             26s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running   0             26s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             41s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             41s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             44s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running   0             26s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             41s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             40s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:37  queue: {"studentId":"138057245","queue":"orch-138057245","wait":11,"active":8,"delayed":0,"completed":53,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   2/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             48s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running   0             29s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running   0             29s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             44s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             44s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             47s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running   0             29s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             44s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             43s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:40  queue: {"studentId":"138057245","queue":"orch-138057245","wait":11,"active":8,"delayed":0,"completed":53,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                    MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   1375m/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             52s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running   0             33s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running   0             33s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             48s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             48s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             51s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running   0             33s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             48s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             47s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:44  queue: {"studentId":"138057245","queue":"orch-138057245","wait":8,"active":8,"delayed":0,"completed":56,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                    MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   1375m/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             55s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running   0             36s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running   0             36s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             51s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             51s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             54s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running   0             36s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             51s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             50s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:48  queue: {"studentId":"138057245","queue":"orch-138057245","wait":8,"active":8,"delayed":0,"completed":56,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                    MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   1375m/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS    RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          1/1     Running   0             59s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running   1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running   1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running   1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running   0             40s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running   0             40s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running   0             55s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running   0             55s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running   0             58s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running   0             40s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running   0             55s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running   0             54s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:51  queue: {"studentId":"138057245","queue":"orch-138057245","wait":8,"active":8,"delayed":0,"completed":56,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                    MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   1375m/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS      RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             63s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             44s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             44s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             59s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             59s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             62s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             44s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             59s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             58s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:55  queue: {"studentId":"138057245","queue":"orch-138057245","wait":7,"active":8,"delayed":0,"completed":57,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   1/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS      RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             66s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             47s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             47s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             62s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             62s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             65s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             47s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             62s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             61s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:18:58  queue: {"studentId":"138057245","queue":"orch-138057245","wait":3,"active":8,"delayed":0,"completed":61,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   1/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS      RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             70s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             51s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             51s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             66s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             66s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             69s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             51s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             66s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             65s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:02  queue: {"studentId":"138057245","queue":"orch-138057245","wait":3,"active":8,"delayed":0,"completed":61,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   1/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS      RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             74s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             55s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             55s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             70s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             70s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             73s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             55s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             70s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             69s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:06  queue: {"studentId":"138057245","queue":"orch-138057245","wait":3,"active":8,"delayed":0,"completed":61,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   1/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS      RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             77s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             58s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             58s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             73s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             73s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             76s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             58s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             73s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             72s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:09  queue: {"studentId":"138057245","queue":"orch-138057245","wait":3,"active":8,"delayed":0,"completed":61,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                   MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   375m/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS      RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             81s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (13m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (13m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (13m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             62s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             62s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             77s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             77s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             80s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             62s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             77s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             76s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:13  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":8,"delayed":0,"completed":64,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                   MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   375m/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS      RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             84s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             65s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             65s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             80s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             80s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             83s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             65s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             80s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             79s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:16  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":8,"delayed":0,"completed":64,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                   MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   375m/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS      RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             88s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             69s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             69s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             84s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             84s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             87s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             69s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             84s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             83s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:20  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":8,"delayed":0,"completed":64,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                   MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   375m/1 (avg), 1/1 (avg)   1         10        10         22h
+NAME                                      READY   STATUS      RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             91s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             72s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             72s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             87s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             87s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             90s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             72s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             87s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             86s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:24  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":7,"delayed":0,"completed":65,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 1/1 (avg)   1         10        8          22h
+NAME                                      READY   STATUS      RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             95s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             76s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             76s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             91s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             91s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             94s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             76s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             91s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             90s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:27  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":3,"delayed":0,"completed":69,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 1/1 (avg)   1         10        8          22h
+NAME                                      READY   STATUS      RESTARTS      AGE   IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             99s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h   10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h   10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h   10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             80s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             80s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             95s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             95s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             98s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             80s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             95s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             94s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:31  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":3,"delayed":0,"completed":69,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 1/1 (avg)   1         10        8          22h
+NAME                                      READY   STATUS      RESTARTS      AGE    IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             102s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h    10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h    10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h    10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             83s    10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             83s    10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             98s    10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             98s    10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             101s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             83s    10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             98s    10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             97s    10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:34  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":3,"delayed":0,"completed":69,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 1/1 (avg)   1         10        8          22h
+NAME                                      READY   STATUS      RESTARTS      AGE    IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             106s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h    10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h    10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h    10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             87s    10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             87s    10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             102s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             102s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             105s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             87s    10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             102s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             101s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:38  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":3,"delayed":0,"completed":69,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                   MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 375m/1 (avg)   1         10        8          22h
+NAME                                      READY   STATUS      RESTARTS      AGE    IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             109s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h    10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h    10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h    10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             90s    10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             90s    10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             105s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             105s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             108s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             90s    10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             105s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             104s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:41  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":0,"delayed":0,"completed":72,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    True     False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                   MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 375m/1 (avg)   1         10        8          22h
+NAME                                      READY   STATUS      RESTARTS      AGE    IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             113s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h    10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h    10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h    10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             94s    10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             94s    10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             109s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             109s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             112s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             94s    10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             109s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             108s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:45  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":0,"delayed":0,"completed":72,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    False    False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                   MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 375m/1 (avg)   1         10        8          22h
+NAME                                      READY   STATUS      RESTARTS      AGE    IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             116s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h    10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h    10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h    10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             97s    10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             97s    10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             112s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             112s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             115s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             97s    10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             112s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             111s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:49  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":0,"delayed":0,"completed":72,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    False    False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                   MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 375m/1 (avg)   1         10        8          22h
+NAME                                      READY   STATUS      RESTARTS      AGE    IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             2m1s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h    10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h    10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h    10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             102s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         1/1     Running     0             102s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             117s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             117s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         1/1     Running     0             2m     10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         1/1     Running     0             102s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         1/1     Running     0             117s   10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         1/1     Running     0             116s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:53  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":0,"delayed":0,"completed":72,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    False    False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 0/1 (avg)   1         10        8          22h
+NAME                                      READY   STATUS      RESTARTS      AGE    IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             2m4s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h    10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h    10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h    10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             105s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-b9qm8         0/1     Completed   0             105s   10.244.0.20   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             2m     10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             2m     10.244.0.16   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-ltj5n         0/1     Completed   0             2m3s   10.244.0.12   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-rbnmr         0/1     Completed   0             105s   10.244.0.19   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-t54nq         0/1     Completed   0             2m     10.244.0.13   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-vjcxr         0/1     Completed   0             119s   10.244.0.17   orch-138057245-control-plane   <none>           <none>
+----- 17:19:56  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":0,"delayed":0,"completed":72,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    False    False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 0/1 (avg)   1         10        8          22h
+NAME                                      READY   STATUS      RESTARTS      AGE    IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             2m8s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h    10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h    10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h    10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             109s   10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             2m4s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             2m4s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+----- 17:20:00  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":0,"delayed":0,"completed":72,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    False    False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 0/1 (avg)   1         10        8          22h
+NAME                                      READY   STATUS      RESTARTS      AGE     IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             2m12s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h     10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h     10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h     10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             113s    10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             2m8s    10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             2m8s    10.244.0.16   orch-138057245-control-plane   <none>           <none>
+----- 17:20:04  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":0,"delayed":0,"completed":72,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    False    False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 0/1 (avg)   1         10        8          22h
+NAME                                      READY   STATUS      RESTARTS      AGE     IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             2m15s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h     10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h     10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h     10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             116s    10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             2m11s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             2m11s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+----- 17:20:07  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":0,"delayed":0,"completed":72,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    False    False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 0/1 (avg)   1         10        8          22h
+NAME                                      READY   STATUS      RESTARTS      AGE     IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             2m19s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h     10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h     10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h     10.244.0.3    orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-8r9x6         1/1     Running     0             2m      10.244.0.18   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-d57mz         1/1     Running     0             2m15s   10.244.0.14   orch-138057245-control-plane   <none>           <none>
+worker-138057245-8467d79cf6-jkstl         1/1     Running     0             2m15s   10.244.0.16   orch-138057245-control-plane   <none>           <none>
+----- 17:20:11  queue: {"studentId":"138057245","queue":"orch-138057245","wait":0,"active":0,"delayed":0,"completed":72,"failed":0}
+NAME                                    SCALETARGETKIND      SCALETARGETNAME    MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS        AGE
+scaledobject.keda.sh/worker-138057245   apps/v1.Deployment   worker-138057245   0     10    True    False    False      False    redis      redis-auth-138057245   22h
+
+NAME                                                            REFERENCE                     TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/keda-hpa-worker-138057245   Deployment/worker-138057245   0/1 (avg), 0/1 (avg)   1         10        3          22h
+NAME                                      READY   STATUS      RESTARTS      AGE     IP            NODE                           NOMINATED NODE   READINESS GATES
+ephemeral-138057245-0b7c69-j7fj2          0/1     Completed   0             2m22s   10.244.0.11   orch-138057245-control-plane   <none>           <none>
+main-138057245-554b64c648-wgprq           1/1     Running     1 (14m ago)   22h     10.244.0.6    orch-138057245-control-plane   <none>           <none>
+orchestrator-138057245-647d89f57d-vwjhw   1/1     Running     1 (14m ago)   22h     10.244.0.7    orch-138057245-control-plane   <none>           <none>
+redis-138057245-6699b949c9-2tj8j          1/1     Running     1 (14m ago)   22h     10.244.0.3    orch-138057245-control-plane   <none>           <none>

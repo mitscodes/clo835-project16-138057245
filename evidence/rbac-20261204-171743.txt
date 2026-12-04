@@ -1,0 +1,36 @@
+# orchestrator ServiceAccount, run at 17:20:17
+in orch-138057245   can-i create jobs          -> yes
+in orch-138057245   can-i get jobs             -> yes
+in orch-138057245   can-i list pods            -> yes
+in orch-138057245   can-i delete jobs          -> no
+in orch-138057245   can-i create deployments   -> no
+in orch-138057245   can-i get secrets          -> no
+in orch-138057245   can-i create pods          -> no
+in default          can-i create jobs          -> no
+in kube-system      can-i create jobs          -> no
+in keda             can-i create jobs          -> no
+cluster-wide     can-i list nodes           -> Warning: resource 'nodes' is not namespace scoped
+
+no
+# the same questions asked by the orchestrator process itself, with its own token
+{"namespace":"orch-138057245","apiStatus":200,"allowed":true,"message":"ok"}
+{"namespace":"default","apiStatus":403,"allowed":false,"message":"jobs.batch is forbidden: User \"system:serviceaccount:orch-138057245:orchestrator-138057245\" cannot list resource \"jobs\" in API group \"batch\" in the namespace \"default\""}
+{"namespace":"kube-system","apiStatus":403,"allowed":false,"message":"jobs.batch is forbidden: User \"system:serviceaccount:orch-138057245:orchestrator-138057245\" cannot list resource \"jobs\" in API group \"batch\" in the namespace \"kube-system\""}
+# role
+rules:
+- apiGroups:
+  - batch
+  resources:
+  - jobs
+  verbs:
+  - create
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  verbs:
+  - get
+  - list

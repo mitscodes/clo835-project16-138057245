@@ -1,0 +1,111 @@
+LAST SEEN   TYPE      REASON                       OBJECT                                              MESSAGE
+14m         Normal    TriggerAuthenticationAdded   triggerauthentication/redis-auth-138057245          New TriggerAuthentication configured
+2m24s       Normal    Scheduled                    pod/worker-138057245-8467d79cf6-d24nm               Successfully assigned orch-138057245/worker-138057245-8467d79cf6-d24nm to orch-138057245-control-plane
+2m24s       Normal    Scheduled                    pod/worker-138057245-8467d79cf6-d57mz               Successfully assigned orch-138057245/worker-138057245-8467d79cf6-d57mz to orch-138057245-control-plane
+2m24s       Normal    Scheduled                    pod/worker-138057245-8467d79cf6-jkstl               Successfully assigned orch-138057245/worker-138057245-8467d79cf6-jkstl to orch-138057245-control-plane
+2m26s       Normal    Scheduled                    pod/worker-138057245-8467d79cf6-ltj5n               Successfully assigned orch-138057245/worker-138057245-8467d79cf6-ltj5n to orch-138057245-control-plane
+6s          Normal    KEDAScaleTargetDeactivated   scaledobject/worker-138057245                       Deactivated apps/v1.Deployment orch-138057245/worker-138057245 from 1 to 0
+2m26s       Normal    KEDAScaleTargetActivated     scaledobject/worker-138057245                       Scaled apps/v1.Deployment orch-138057245/worker-138057245 from 0 to 1, triggered by s0-redis-bull-orch-138057245-wait
+14m         Normal    KEDAScalersStarted           scaledobject/worker-138057245                       Started scalers watch
+14m         Normal    KEDAScalersStarted           scaledobject/worker-138057245                       Scaler redis is built
+2m22s       Normal    Scheduled                    pod/worker-138057245-8467d79cf6-vjcxr               Successfully assigned orch-138057245/worker-138057245-8467d79cf6-vjcxr to orch-138057245-control-plane
+2m24s       Normal    Scheduled                    pod/worker-138057245-8467d79cf6-t54nq               Successfully assigned orch-138057245/worker-138057245-8467d79cf6-t54nq to orch-138057245-control-plane
+2m27s       Normal    Scheduled                    pod/ephemeral-138057245-0b7c69-j7fj2                Successfully assigned orch-138057245/ephemeral-138057245-0b7c69-j7fj2 to orch-138057245-control-plane
+2m9s        Normal    Scheduled                    pod/worker-138057245-8467d79cf6-rbnmr               Successfully assigned orch-138057245/worker-138057245-8467d79cf6-rbnmr to orch-138057245-control-plane
+2m9s        Normal    Scheduled                    pod/worker-138057245-8467d79cf6-8r9x6               Successfully assigned orch-138057245/worker-138057245-8467d79cf6-8r9x6 to orch-138057245-control-plane
+2m9s        Normal    Scheduled                    pod/worker-138057245-8467d79cf6-b9qm8               Successfully assigned orch-138057245/worker-138057245-8467d79cf6-b9qm8 to orch-138057245-control-plane
+14m         Normal    Pulled                       pod/orchestrator-138057245-647d89f57d-vwjhw         Container image "ghcr.io/mitscodes/orch138057245-orchestrator:1.0.0" already present on machine and can be accessed by the pod
+14m         Normal    Started                      pod/redis-138057245-6699b949c9-2tj8j                Container started
+14m         Normal    SandboxChanged               pod/main-138057245-554b64c648-wgprq                 Pod sandbox changed, it will be killed and re-created.
+14m         Normal    Pulled                       pod/main-138057245-554b64c648-wgprq                 Container image "ghcr.io/mitscodes/orch138057245-main:1.0.0" already present on machine and can be accessed by the pod
+14m         Normal    SandboxChanged               pod/redis-138057245-6699b949c9-2tj8j                Pod sandbox changed, it will be killed and re-created.
+14m         Normal    Pulled                       pod/redis-138057245-6699b949c9-2tj8j                Container image "redis:7.4-alpine" already present on machine and can be accessed by the pod
+14m         Normal    Created                      pod/redis-138057245-6699b949c9-2tj8j                Container created
+14m         Normal    Started                      pod/orchestrator-138057245-647d89f57d-vwjhw         Container started
+14m         Normal    Created                      pod/orchestrator-138057245-647d89f57d-vwjhw         Container created
+14m         Normal    SandboxChanged               pod/orchestrator-138057245-647d89f57d-vwjhw         Pod sandbox changed, it will be killed and re-created.
+14m         Normal    Created                      pod/main-138057245-554b64c648-wgprq                 Container created
+14m         Normal    Started                      pod/main-138057245-554b64c648-wgprq                 Container started
+14m         Warning   Unhealthy                    pod/main-138057245-554b64c648-wgprq                 Readiness probe failed: Get "http://10.244.0.6:8080/healthz": dial tcp 10.244.0.6:8080: connect: connection refused
+14m         Warning   Unhealthy                    pod/orchestrator-138057245-647d89f57d-vwjhw         Readiness probe failed: Get "http://10.244.0.7:8080/readyz": dial tcp 10.244.0.7:8080: connect: connection refused
+14m         Warning   Unhealthy                    pod/orchestrator-138057245-647d89f57d-vwjhw         Readiness probe failed: Get "http://10.244.0.7:8080/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2m28s       Normal    SuccessfulCreate             job/ephemeral-138057245-0b7c69                      Created pod: ephemeral-138057245-0b7c69-j7fj2
+2m27s       Normal    Created                      pod/worker-138057245-8467d79cf6-ltj5n               Container created
+2m27s       Normal    Pulled                       pod/worker-138057245-8467d79cf6-ltj5n               Container image "ghcr.io/mitscodes/orch138057245-worker:1.0.0" already present on machine and can be accessed by the pod
+2m27s       Normal    Pulled                       pod/ephemeral-138057245-0b7c69-j7fj2                Container image "busybox:1.37.0" already present on machine and can be accessed by the pod
+2m27s       Normal    SuccessfulCreate             replicaset/worker-138057245-8467d79cf6              Created pod: worker-138057245-8467d79cf6-ltj5n
+2m27s       Normal    ScalingReplicaSet            deployment/worker-138057245                         Scaled up replica set worker-138057245-8467d79cf6 from 0 to 1
+2m27s       Normal    Created                      pod/ephemeral-138057245-0b7c69-j7fj2                Container created
+2m27s       Normal    Started                      pod/ephemeral-138057245-0b7c69-j7fj2                Container started
+2m26s       Normal    Started                      pod/worker-138057245-8467d79cf6-ltj5n               Container started
+2m24s       Normal    Created                      pod/worker-138057245-8467d79cf6-d24nm               Container created
+2m24s       Normal    Started                      pod/worker-138057245-8467d79cf6-jkstl               Container started
+2m24s       Normal    Created                      pod/worker-138057245-8467d79cf6-t54nq               Container created
+2m24s       Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-worker-138057245   New size: 5; reason: external metric s0-redis-bull-orch-138057245-wait(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: worker-138057245,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+2m24s       Normal    Pulled                       pod/worker-138057245-8467d79cf6-d57mz               Container image "ghcr.io/mitscodes/orch138057245-worker:1.0.0" already present on machine and can be accessed by the pod
+2m24s       Normal    Created                      pod/worker-138057245-8467d79cf6-d57mz               Container created
+2m24s       Normal    Started                      pod/worker-138057245-8467d79cf6-d57mz               Container started
+2m24s       Normal    Started                      pod/worker-138057245-8467d79cf6-t54nq               Container started
+2m24s       Normal    SuccessfulCreate             replicaset/worker-138057245-8467d79cf6              Created pod: worker-138057245-8467d79cf6-jkstl
+2m24s       Normal    Pulled                       pod/worker-138057245-8467d79cf6-jkstl               Container image "ghcr.io/mitscodes/orch138057245-worker:1.0.0" already present on machine and can be accessed by the pod
+2m24s       Normal    Created                      pod/worker-138057245-8467d79cf6-jkstl               Container created
+2m24s       Normal    Started                      pod/worker-138057245-8467d79cf6-d24nm               Container started
+2m24s       Normal    SuccessfulCreate             replicaset/worker-138057245-8467d79cf6              Created pod: worker-138057245-8467d79cf6-d24nm
+2m24s       Normal    SuccessfulCreate             replicaset/worker-138057245-8467d79cf6              Created pod: worker-138057245-8467d79cf6-d57mz
+2m24s       Normal    Pulled                       pod/worker-138057245-8467d79cf6-t54nq               Container image "ghcr.io/mitscodes/orch138057245-worker:1.0.0" already present on machine and can be accessed by the pod
+2m24s       Normal    SuccessfulCreate             replicaset/worker-138057245-8467d79cf6              Created pod: worker-138057245-8467d79cf6-t54nq
+2m24s       Normal    Pulled                       pod/worker-138057245-8467d79cf6-d24nm               Container image "ghcr.io/mitscodes/orch138057245-worker:1.0.0" already present on machine and can be accessed by the pod
+2m24s       Normal    ScalingReplicaSet            deployment/worker-138057245                         Scaled up replica set worker-138057245-8467d79cf6 from 1 to 5
+2m23s       Normal    Created                      pod/worker-138057245-8467d79cf6-vjcxr               Container created
+2m23s       Normal    Pulled                       pod/worker-138057245-8467d79cf6-vjcxr               Container image "ghcr.io/mitscodes/orch138057245-worker:1.0.0" already present on machine and can be accessed by the pod
+2m23s       Normal    SuccessfulCreate             replicaset/worker-138057245-8467d79cf6              Created pod: worker-138057245-8467d79cf6-vjcxr
+2m23s       Normal    Killing                      pod/worker-138057245-8467d79cf6-d24nm               Stopping container worker
+2m22s       Normal    Started                      pod/worker-138057245-8467d79cf6-vjcxr               Container started
+2m9s        Normal    Started                      pod/worker-138057245-8467d79cf6-8r9x6               Container started
+2m9s        Normal    Created                      pod/worker-138057245-8467d79cf6-8r9x6               Container created
+2m9s        Normal    Started                      pod/worker-138057245-8467d79cf6-b9qm8               Container started
+2m9s        Normal    Started                      pod/worker-138057245-8467d79cf6-rbnmr               Container started
+2m9s        Normal    Created                      pod/worker-138057245-8467d79cf6-b9qm8               Container created
+2m9s        Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-worker-138057245   New size: 10; reason: external metric s0-redis-bull-orch-138057245-wait(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: worker-138057245,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+2m9s        Normal    Created                      pod/worker-138057245-8467d79cf6-rbnmr               Container created
+2m9s        Normal    Pulled                       pod/worker-138057245-8467d79cf6-rbnmr               Container image "ghcr.io/mitscodes/orch138057245-worker:1.0.0" already present on machine and can be accessed by the pod
+2m9s        Normal    Pulled                       pod/worker-138057245-8467d79cf6-8r9x6               Container image "ghcr.io/mitscodes/orch138057245-worker:1.0.0" already present on machine and can be accessed by the pod
+2m9s        Normal    ScalingReplicaSet            deployment/worker-138057245                         Scaled up replica set worker-138057245-8467d79cf6 from 5 to 10
+2m9s        Warning   FailedCreate                 replicaset/worker-138057245-8467d79cf6              Error creating: pods "worker-138057245-8467d79cf6-n6hsw" is forbidden: exceeded quota: quota-138057245, requested: requests.cpu=100m, used: requests.cpu=1, limited: requests.cpu=1
+2m9s        Warning   FailedCreate                 replicaset/worker-138057245-8467d79cf6              Error creating: pods "worker-138057245-8467d79cf6-rmvvr" is forbidden: exceeded quota: quota-138057245, requested: requests.cpu=100m, used: requests.cpu=1, limited: requests.cpu=1
+2m9s        Warning   FailedCreate                 replicaset/worker-138057245-8467d79cf6              Error creating: pods "worker-138057245-8467d79cf6-mjx4l" is forbidden: exceeded quota: quota-138057245, requested: requests.cpu=100m, used: requests.cpu=1, limited: requests.cpu=1
+2m9s        Normal    Pulled                       pod/worker-138057245-8467d79cf6-b9qm8               Container image "ghcr.io/mitscodes/orch138057245-worker:1.0.0" already present on machine and can be accessed by the pod
+2m9s        Warning   FailedCreate                 replicaset/worker-138057245-8467d79cf6              Error creating: pods "worker-138057245-8467d79cf6-4n55h" is forbidden: exceeded quota: quota-138057245, requested: requests.cpu=100m, used: requests.cpu=1, limited: requests.cpu=1
+2m9s        Warning   FailedCreate                 replicaset/worker-138057245-8467d79cf6              Error creating: pods "worker-138057245-8467d79cf6-289zz" is forbidden: exceeded quota: quota-138057245, requested: requests.cpu=100m, used: requests.cpu=1, limited: requests.cpu=1
+2m9s        Normal    SuccessfulCreate             replicaset/worker-138057245-8467d79cf6              Created pod: worker-138057245-8467d79cf6-8r9x6
+2m9s        Normal    SuccessfulCreate             replicaset/worker-138057245-8467d79cf6              Created pod: worker-138057245-8467d79cf6-rbnmr
+2m9s        Normal    SuccessfulCreate             replicaset/worker-138057245-8467d79cf6              Created pod: worker-138057245-8467d79cf6-b9qm8
+2m9s        Warning   FailedCreate                 replicaset/worker-138057245-8467d79cf6              Error creating: pods "worker-138057245-8467d79cf6-slmd8" is forbidden: exceeded quota: quota-138057245, requested: requests.cpu=100m, used: requests.cpu=1, limited: requests.cpu=1
+2m9s        Warning   FailedCreate                 replicaset/worker-138057245-8467d79cf6              Error creating: pods "worker-138057245-8467d79cf6-r42qs" is forbidden: exceeded quota: quota-138057245, requested: requests.cpu=100m, used: requests.cpu=1, limited: requests.cpu=1
+2m9s        Warning   FailedCreate                 replicaset/worker-138057245-8467d79cf6              Error creating: pods "worker-138057245-8467d79cf6-5wd2d" is forbidden: exceeded quota: quota-138057245, requested: requests.cpu=100m, used: requests.cpu=1, limited: requests.cpu=1
+2m9s        Warning   FailedCreate                 replicaset/worker-138057245-8467d79cf6              Error creating: pods "worker-138057245-8467d79cf6-fqqwq" is forbidden: exceeded quota: quota-138057245, requested: requests.cpu=100m, used: requests.cpu=1, limited: requests.cpu=1
+2m7s        Warning   FailedCreate                 replicaset/worker-138057245-8467d79cf6              (combined from similar events): Error creating: pods "worker-138057245-8467d79cf6-9b9dj" is forbidden: exceeded quota: quota-138057245, requested: requests.cpu=100m, used: requests.cpu=1, limited: requests.cpu=1
+84s         Normal    Completed                    job/ephemeral-138057245-0b7c69                      Job completed
+69s         Normal    ScalingReplicaSet            deployment/worker-138057245                         Scaled down replica set worker-138057245-8467d79cf6 from 10 to 8
+69s         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-worker-138057245   New size: 8; reason: All metrics below target
+24s         Normal    SuccessfulDelete             replicaset/worker-138057245-8467d79cf6              Deleted pod: worker-138057245-8467d79cf6-b9qm8
+24s         Normal    Killing                      pod/worker-138057245-8467d79cf6-b9qm8               Stopping container worker
+24s         Normal    SuccessfulDelete             replicaset/worker-138057245-8467d79cf6              Deleted pod: worker-138057245-8467d79cf6-t54nq
+24s         Normal    ScalingReplicaSet            deployment/worker-138057245                         Scaled down replica set worker-138057245-8467d79cf6 from 8 to 3
+24s         Normal    SuccessfulDelete             replicaset/worker-138057245-8467d79cf6              Deleted pod: worker-138057245-8467d79cf6-vjcxr
+24s         Normal    SuccessfulDelete             replicaset/worker-138057245-8467d79cf6              Deleted pod: worker-138057245-8467d79cf6-ltj5n
+24s         Normal    SuccessfulDelete             replicaset/worker-138057245-8467d79cf6              Deleted pod: worker-138057245-8467d79cf6-rbnmr
+24s         Normal    Killing                      pod/worker-138057245-8467d79cf6-ltj5n               Stopping container worker
+24s         Normal    Killing                      pod/worker-138057245-8467d79cf6-vjcxr               Stopping container worker
+24s         Normal    Killing                      pod/worker-138057245-8467d79cf6-t54nq               Stopping container worker
+24s         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-worker-138057245   New size: 3; reason: All metrics below target
+24s         Normal    Killing                      pod/worker-138057245-8467d79cf6-rbnmr               Stopping container worker
+9s          Normal    Killing                      pod/worker-138057245-8467d79cf6-8r9x6               Stopping container worker
+9s          Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-worker-138057245   New size: 1; reason: All metrics below target
+9s          Normal    SuccessfulDelete             replicaset/worker-138057245-8467d79cf6              Deleted pod: worker-138057245-8467d79cf6-8r9x6
+9s          Normal    SuccessfulDelete             replicaset/worker-138057245-8467d79cf6              Deleted pod: worker-138057245-8467d79cf6-d57mz
+9s          Normal    Killing                      pod/worker-138057245-8467d79cf6-d57mz               Stopping container worker
+9s          Normal    ScalingReplicaSet            deployment/worker-138057245                         Scaled down replica set worker-138057245-8467d79cf6 from 3 to 1
+7s          Normal    SuccessfulDelete             replicaset/worker-138057245-8467d79cf6              Deleted pod: worker-138057245-8467d79cf6-jkstl
+7s          Normal    Killing                      pod/worker-138057245-8467d79cf6-jkstl               Stopping container worker
+7s          Normal    ScalingReplicaSet            deployment/worker-138057245                         Scaled down replica set worker-138057245-8467d79cf6 from 1 to 0

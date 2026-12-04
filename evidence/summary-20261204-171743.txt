@@ -1,0 +1,19 @@
+== preconditions
+worker replicas at start: 0
+== ephemeral job (60 s) and queue burst (24 jobs x 30 s)
+# 17:17:49 POST ephemeral
+{"studentId":"138057245","type":"ephemeral","accepted":true,"jobId":"ephemeral-138057245-0b7c69","jobName":"ephemeral-138057245-0b7c69","namespace":"orch-138057245","durationSec":60,"labels":{"app":"ephemeral-worker","student-id":"138057245","created-by":"orchestrator"}}
+# 17:17:49 POST burst
+{"studentId":"138057245","type":"queue","accepted":true,"queue":"orch-138057245","requestId":"312bec09","count":24,"durationSec":30,"jobId":"49","jobIds":["49","50","51","52","53","54","55","56","57","58","59","60","61",
+
+== watching KEDA (every 3 s, up to 10 min); a worker Pod is force-killed once 3+ replicas run
+----- 17:17:54  KILLING worker-138057245-8467d79cf6-d24nm (force, simulates a crash)
+== finished watching at 17:20:11
+
+== RESULT
+peak worker replicas : 8 (ScaledObject max 10; ResourceQuota ceiling see README)
+killed worker        : worker-138057245-8467d79cf6-d24nm
+jobs completed       : 24 of 24  (failed in queue: 0)
+probe lines          : 149
+latency ms           : min 1.5  p50 2.4  p95 3.4  max 5.4  (n=149)
+probe spikes (>500ms): 0
