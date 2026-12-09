@@ -96,3 +96,12 @@ So trigger 1 is the `wait` list (`listLength: 1`, one replica per waiting job) a
 ## Tests
 
 `tests/smoke.sh` (real Redis, the three services and a fake Kubernetes API) and `tests/crash.sh` (SIGKILL a worker, a second worker finishes the job) run on a laptop with `redis-server` and Node; run `npm ci` in each `app/*` folder first.
+
+
+
+## AWS kubeadm presentation variant
+
+
+
+The graded clean-host path is `./bootstrap.sh` (kind). For the in-class demo the same manifests run on a 3-node kubeadm cluster on AWS: `./bootstrap-aws.sh` on the control-plane node deploys everything (the Main Server is reached on NodePort 30080 of any node) and `./teardown-aws.sh` removes the project. Architecture diagram: `docs/architecture.png` (editable `docs/architecture.drawio`).
+

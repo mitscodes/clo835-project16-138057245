@@ -6,11 +6,13 @@ Variables used everywhere:
 ```bash
 export ID=138057245
 export NS=orch-$ID
-export MAIN=http://localhost:8080          # Main Server (NodePort 30080 -> host 8080)
+export MAIN=http://localhost:8080          # kind: NodePort 30080 -> host 8080
 alias k='kubectl --context kind-orch-$ID'
+# AWS kubeadm presentation (run on the master, deployed with bootstrap-aws.sh):
+# export MAIN=http://localhost:30080; alias k=kubectl
 ```
 
-Before the demo: `./bootstrap.sh` has finished and `k -n $NS get deploy worker-$ID` shows 0 replicas.
+Before the demo: `./bootstrap.sh` (kind) or `./bootstrap-aws.sh` (AWS master) has finished and `k -n $NS get deploy worker-$ID` shows 0 replicas.
 Use three terminals: **T1** commands, **T2** the latency probe, **T3** `watch`/`-w` output.
 
 ---
@@ -41,7 +43,7 @@ Predict first (say it out loud): *"N jobs, one replica per waiting job, so KEDA 
 
 **T3**
 ```bash
-k -n $NS get scaledobject,hpa,pods -w
+watch -n 2 "kubectl -n $NS get scaledobject,hpa,pods"
 ```
 **T1**
 ```bash
@@ -52,7 +54,7 @@ curl -s $MAIN/queueStats                   # wait / active / completed counters
 Expected: replicas climb 0 -> 1 -> ... -> cap (8 with the default quota), jobs finish, the queue empties, about 30 to 60 s later replicas fall back to 0.
 Confirm the end state: `k -n $NS get deploy worker-$ID` shows `0/0`.
 
-Each job's record carries the ID: `curl -s http://localhost:8080/queueStats`, and for one job
+Each job's record carries the ID: `curl -s $MAIN/queueStats`, and for one job
 `k -n $NS exec deploy/orchestrator-$ID -- wget -qO- http://localhost:8080/jobs/1`
 (result contains `"studentId":"138057245"` and the worker Pod name).
 
@@ -64,7 +66,7 @@ Predict: *"The orchestrator POSTs a Job to the API server with its own ServiceAc
 
 **T3**
 ```bash
-k -n $NS get jobs,pods -l app=ephemeral-worker -w
+watch -n 2 "kubectl -n $NS get jobs,pods -l app=ephemeral-worker"
 ```
 **T1**
 ```bash
@@ -166,7 +168,7 @@ k -n $NS patch resourcequota quota-$ID --type merge -p '{"spec":{"hard":{"reques
 # or a pod cap:  -p '{"spec":{"hard":{"pods":"8"}}}'
 ./scripts/ephemeral.sh 120                 # keeps one ephemeral Pod running while the burst runs
 ./scripts/burst.sh 20 40
-k -n $NS get scaledobject,hpa,pods -w
+watch -n 2 "kubectl -n $NS get scaledobject,hpa,pods"
 ```
 When it stalls, prove why:
 ```bash
